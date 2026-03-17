@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 SocialFlow Pro - AI社交媒体管理工具</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --success: #10b981;
+            --dark: #111827;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* 功能展示 */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* 定价 */
+        .pricing {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+        }
+        
+        .pricing-header {
+            padding: 40px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .pricing-card:nth-child(2) .pricing-header {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+        
+        .pricing-card:nth-child(3) .pricing-header {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        
+        .pricing-body {
+            padding: 40px 30px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li i {
+            color: var(--success);
+        }
+        
+        /* 按钮 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* CTA */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 40px 0;
+            background: var(--dark);
+            color: var(--gray);
+            text-align: center;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <section class="hero">
+        <div class="container">
+            <h1>🚀 SocialFlow Pro</h1>
+            <p class="hero-subtitle">
+                AI驱动的社交媒体管理工具，帮您节省时间，提升效果，增加收入
+            </p>
+            <div style="margin-top: 40px;">
+                <button class="btn btn-primary" onclick="startFreeTrial()" style="width: auto; padding: 18px 40px;">
+                    <i class="fas fa-rocket"></i> 立即开始免费试用
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 功能展示 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">✨ 核心功能</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI内容生成</h3>
+                    <p>基于您的业务，AI自动生成高质量社交媒体内容，节省90%创作时间</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>智能排期</h3>
+                    <p>自动分析最佳发布时间，一键排期所有社交媒体平台</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>数据分析</h3>
+                    <p>实时监控表现数据，AI提供优化建议，持续提升效果</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>多平台管理</h3>
+                    <p>统一管理微信、微博、抖音、小红书、Instagram等所有平台</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 定价 -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">💰 简单透明的定价</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 50px;">
+                选择适合您业务的套餐，立即开始节省时间，提升效果
+            </p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>基础版</h3>
+                        <div class="pricing-price">$19.99<span>/月</span></div>
+                        <p>适合个人创作者</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 3个社交媒体账号</li>
+                            <li><i class="fas fa-check"></i> 每天10条AI内容</li>
+                            <li><i class="fas fa-check"></i> 基础排期功能</li>
+                            <li><i class="fas fa-check"></i> 基础数据分析</li>
+                            <li><i class="fas fa-check"></i> 邮件支持</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('基础版')">
+                            <i class="fas fa-shopping-cart"></i> 立即订阅
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div style="position: absolute; top: 20px; right: 20px; background: var(--success); color: white; padding: 8px 20px; border-radius: 50px; font-size: 0.875rem; font-weight: 600;">
+                        最受欢迎
+                    </div>
+                    <div class="pricing-header">
+                        <h3>专业版</h3>
+                        <div class="pricing-price">$49.99<span>/月</span></div>
+                        <p>适合中小企业</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 10个社交媒体账号</li>
+                            <li><i class="fas fa-check"></i> 每天50条AI内容</li>
+                            <li><i class="fas fa-check"></i> 智能排期优化</li>
+                            <li><i class="fas fa-check"></i> 高级数据分析</li>
+                            <li><i class="fas fa-check"></i> 团队协作功能</li>
+                            <li><i class="fas fa-check"></i> 优先支持</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('专业版')">
+                            <i class="fas fa-crown"></i> 立即订阅
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>企业版</h3>
+                        <div class="pricing-price">$99.99<span>/月</span></div>
+                        <p>适合大型团队</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 无限社交媒体账号</li>
+                            <li><i class="fas fa-check"></i> 无限AI内容生成</li>
+                            <li><i class="fas fa-check"></i> 自定义工作流</li>
+                            <li><i class="fas fa-check"></i> 企业级数据分析</li>
+                            <li><i class="fas fa-check"></i> 专属客户经理</li>
+                            <li><i class="fas fa-check"></i> API访问权限</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('企业版')">
+                            <i class="fas fa-building"></i> 联系销售
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>🚀 立即开始节省时间，提升效果</h2>
+            <p style="color: var(--gray); max-width: 600px; margin: 0 auto 40px;">
+                已经有超过500家企业使用SocialFlow Pro管理他们的社交媒体，平均节省15小时/周，提升30%互动率
+            </p>
+            <button class="btn btn-primary" onclick="startFreeTrial()" style="width: auto; padding: 18px 50px;">
+                <i class="fas fa-play-circle"></i> 开始14天免费试用
+            </button>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 SocialFlow Pro. 专业社交媒体管理工具</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                联系我们：support@socialflowpro.com | 微信：socialflow-ai
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // 简单功能实现
+        function startFreeTrial() {
+            alert('🚀 开始14天免费试用！\n\n请填写以下信息开始试用：\n1. 邮箱地址\n2. 业务类型\n3. 主要社交媒体平台\n\n我们的团队将立即联系您设置账户。');
+            
+            // 在实际应用中，这里应该跳转到注册页面
+            // 暂时用简单提示
+            setTimeout(() => {
+                const email = prompt('请输入您的邮箱地址开始试用：');
+                if (email) {
+                    alert(`✅ 感谢注册！试用账户已创建。\n\n登录信息已发送到：${email}\n\n您可以在14天内免费使用所有功能。`);
+                }
+            }, 500);
+        }
+        
+        function selectPlan(plan) {
+            const prices = {
+                '基础版': '$19.99/月',
+                '专业版': '$49.99/月',
+                '企业版': '$99.99/月'
+            };
+            
+            alert(`🎯 选择套餐：${plan}\n\n价格：${prices[plan
